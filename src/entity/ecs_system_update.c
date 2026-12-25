@@ -28,7 +28,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#define ECS_SYSTEM_UPDATE_VERIFIED_BUILD "4.1.1.7398727"
+#define ECS_SYSTEM_UPDATE_VERIFIED_BUILD "4.1.1.7854485"
 #define ECS_GHIDRA_BASE UINT64_C(0x100000000)
 
 /* ECS_SYSTEM_UPDATE_RECON.md: EntityWorld system array and entry layout. */

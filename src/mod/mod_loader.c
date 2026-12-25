@@ -172,15 +172,26 @@ int mod_pak_find_se_dir(const char *pak_path, const char *mod_name,
     PakFile *pak = pak_open(pak_path);
     if (!pak) return 0;
 
-    // Candidate 1: the modsettings.lsx display name.
-    // Candidate 2: the PAK filename stem — the internal directory frequently
-    // matches the file, not the display name (#87: "Mod Configuration Menu"
-    // in modsettings vs Mods/BG3MCM/ inside BG3MCM.pak).
+    // Candidate 1: the modsettings.lsx folder/display name.
+    // Candidate 2: the PAK filename stem — ONLY if this PAK actually contains
+    // a Mods/<mod_name>/ directory or meta.lsx referencing mod_name (fixes
+    // cross-mod hijacking where the first alphabetical SE PAK claims all mods).
     char pak_stem[MAX_MOD_NAME_LEN];
     const char *candidates[2] = { mod_name, NULL };
     if (mod_se_dir_from_pak_name(pak_path, pak_stem, sizeof(pak_stem)) &&
         strcmp(pak_stem, mod_name) != 0) {
-        candidates[1] = pak_stem;
+        int pak_belongs_to_mod = 0;
+        char mod_prefix[512];
+        snprintf(mod_prefix, sizeof(mod_prefix), "Mods/%s/", mod_name);
+        for (uint32_t i = 0; i < pak->num_files; i++) {
+            if (strncmp(pak->entries[i].name, mod_prefix, strlen(mod_prefix)) == 0) {
+                pak_belongs_to_mod = 1;
+                break;
+            }
+        }
+        if (pak_belongs_to_mod) {
+            candidates[1] = pak_stem;
+        }
     }
 
     for (int c = 0; c < 2; c++) {

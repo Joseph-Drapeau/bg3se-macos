@@ -378,7 +378,7 @@ typedef struct {
 // 7398727: Wave 2C re-verified all eleven entry windows byte-identical and
 // the wrapper register contracts unchanged (ghidra/offsets/
 // ABI_REVIEW_7398727.md §1). Addresses come from the offset table row.
-#define FUNCTOR_ADDRS_VERIFIED_BUILD "4.1.1.7398727"
+#define FUNCTOR_ADDRS_VERIFIED_BUILD "4.1.1.7854485"
 
 // HISTORICAL (7209685 VAs) — no longer consumed by any hook installer;
 // runtime resolution goes through offset_table_game_fn(). Kept as the
